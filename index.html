@@ -6,449 +6,982 @@
     <title>Global Payment Dashboard</title>
     <style>
       :root {
-        --bg: #f6f8fb;
-        --card: #ffffff;
-        --line: #e5e7eb;
+        --bg: #f5f7fb;
+        --panel: #ffffff;
+        --line: #e6ebf2;
+        --line-soft: #f0f3f8;
         --text: #0f172a;
         --muted: #64748b;
-        --primary: #0a66c2;
-        --ok: #16a34a;
-        --warn: #ca8a04;
-        --bad: #dc2626;
+        --brand: #2563eb;
+        --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        --ok-bg: #ecfdf3;
+        --ok: #198754;
+        --warn-bg: #fff8e7;
+        --warn: #b7791f;
+        --bad-bg: #fff0f1;
+        --bad: #dc3545;
       }
-      * { box-sizing: border-box; }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
         margin: 0;
-        font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
         color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
         background: var(--bg);
       }
-      .app {
-        display: grid;
-        grid-template-columns: 240px 1fr;
+
+      .layout {
         min-height: 100vh;
+        display: grid;
+        grid-template-columns: 248px 1fr;
       }
+
       .sidebar {
         background: #fff;
         border-right: 1px solid var(--line);
-        padding: 20px 14px;
+        padding: 22px 14px;
       }
-      .brand {
-        font-weight: 700;
-        font-size: 18px;
-        margin-bottom: 18px;
-      }
-      .nav-item {
+
+      .logo {
         display: flex;
         align-items: center;
-        padding: 10px 12px;
-        border-radius: 8px;
-        color: #111827;
-        margin-bottom: 4px;
-        cursor: pointer;
-      }
-      .nav-item.active {
-        background: #eef5ff;
-        color: var(--primary);
+        gap: 10px;
+        padding: 8px 10px;
+        margin-bottom: 14px;
+        font-size: 17px;
         font-weight: 600;
       }
-      .main {
-        padding: 20px;
+
+      .logo-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #0f62fe, #5ea1ff);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
       }
-      .top {
+
+      .menu {
+        display: grid;
+        gap: 4px;
+      }
+
+      .menu-item {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        margin-bottom: 12px;
-      }
-      h1 { margin: 0; font-size: 28px; }
-      h2 { margin: 0; font-size: 20px; }
-      h3 { margin: 0; font-size: 16px; }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--line);
+        gap: 9px;
+        height: 38px;
         border-radius: 10px;
+        padding: 0 12px;
+        font-size: 14px;
+        color: #1e293b;
+        cursor: pointer;
+        user-select: none;
       }
+
+      .menu-item:hover {
+        background: #f7faff;
+      }
+
+      .menu-item.active {
+        background: #eef4ff;
+        color: #1d4ed8;
+        font-weight: 600;
+      }
+
+      .dot {
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #94a3b8;
+        border-radius: 4px;
+      }
+
+      .menu-item.active .dot {
+        border-color: #1d4ed8;
+      }
+
+      .main {
+        padding: 20px 22px 72px;
+      }
+
+      .page {
+        display: none;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.2;
+        font-weight: 700;
+      }
+
+      .hint {
+        min-height: 20px;
+        font-size: 12px;
+        color: #64748b;
+      }
+
       .kpis {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
         margin-bottom: 12px;
       }
-      .kpi { padding: 14px; }
-      .kpi .label { color: var(--muted); font-size: 13px; }
-      .kpi .value { margin-top: 6px; font-size: 24px; font-weight: 700; }
-      .chart-wrap { padding: 14px; margin-bottom: 12px; }
-      .row { display: flex; align-items: center; gap: 8px; }
-      .space { justify-content: space-between; }
-      button, select, input {
+
+      .kpi,
+      .card {
         border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fff;
-        color: #111827;
-        padding: 8px 10px;
-        font-size: 13px;
+        background: var(--panel);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
       }
-      button { cursor: pointer; }
-      .btn-primary {
-        background: var(--primary);
-        border-color: var(--primary);
+
+      .kpi {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 14px;
+      }
+
+      .kpi-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #f2f6ff;
+        border: 1px solid #d8e5ff;
+      }
+
+      .kpi-label {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .kpi-value {
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .chart-card,
+      .filters,
+      .table-card {
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .space {
+        justify-content: space-between;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      .btn,
+      .input,
+      .select,
+      .input-fake {
+        height: 36px;
+        border: 1px solid #dce3ed;
+        border-radius: 9px;
+        background: #fff;
+        font-size: 13px;
+        color: #111827;
+      }
+
+      .btn {
+        padding: 0 12px;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: #f8fafc;
+      }
+
+      .btn.primary {
+        border-color: var(--brand);
+        background: var(--brand);
         color: #fff;
       }
-      .filters { padding: 14px; margin-bottom: 12px; }
-      .grid {
+
+      .btn.primary:hover {
+        background: #1d4ed8;
+      }
+
+      .btn.active {
+        border-color: #b9d0ff;
+        background: #eef4ff;
+        color: #1d4ed8;
+      }
+
+      .input,
+      .select,
+      .input-fake {
+        padding: 0 10px;
+        width: 100%;
+      }
+
+      .input-fake {
+        display: flex;
+        align-items: center;
+        color: #64748b;
+      }
+
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .filters-grid {
         display: grid;
-        grid-template-columns: 2.3fr 1fr 1fr 1fr 1fr 1.2fr;
+        grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr 1.2fr;
         gap: 10px;
       }
-      .table-wrap { padding: 14px; }
+
+      .field-label {
+        margin: 0 0 5px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 19px;
+      }
+
       table {
         width: 100%;
         border-collapse: collapse;
         font-size: 13px;
       }
-      th, td {
-        border-bottom: 1px solid #edf1f5;
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line-soft);
         padding: 10px 8px;
         text-align: left;
-        vertical-align: top;
+        white-space: nowrap;
       }
-      th { color: var(--muted); font-weight: 600; }
-      .pill {
-        display: inline-block;
-        padding: 2px 8px;
-        border-radius: 999px;
+
+      th {
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: 99px;
         font-size: 12px;
+        font-weight: 600;
       }
-      .pill.ok { background: #e8f9ee; color: var(--ok); }
-      .pill.warn { background: #fef7e5; color: var(--warn); }
-      .pill.bad { background: #ffe9e9; color: var(--bad); }
-      .clients-top { display: flex; justify-content: space-between; margin-bottom: 12px; }
-      .hidden { display: none !important; }
+
+      .status.ok {
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+
+      .status.warn {
+        background: var(--warn-bg);
+        color: var(--warn);
+      }
+
+      .status.bad {
+        background: var(--bad-bg);
+        color: var(--bad);
+      }
+
+      .clients-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .clients-filters {
+        display: flex;
+        align-items: end;
+        gap: 10px;
+      }
+
+      .clients-search {
+        width: 340px;
+      }
+
       .bottom-tabs {
         position: fixed;
-        left: 240px;
+        left: 248px;
         right: 0;
         bottom: 0;
+        height: 50px;
         background: #fff;
         border-top: 1px solid var(--line);
-        padding: 10px 20px;
         display: flex;
+        align-items: center;
         gap: 18px;
+        padding: 0 22px;
+        font-size: 13px;
       }
-      .tab-link { color: #334155; font-size: 14px; cursor: pointer; }
-      .tab-link.active { color: #111827; font-weight: 600; }
+
+      .bottom-tab {
+        color: #64748b;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .bottom-tab.active {
+        color: #111827;
+        font-weight: 600;
+      }
+
       .overlay {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.45);
         display: none;
         align-items: center;
         justify-content: center;
         padding: 20px;
+        background: rgba(15, 23, 42, 0.45);
         z-index: 20;
       }
-      .modal {
+
+      .dialog {
         width: min(980px, 96vw);
         max-height: 92vh;
         overflow: auto;
-        background: #fff;
-        border-radius: 10px;
+        border-radius: 14px;
         border: 1px solid var(--line);
-        padding: 16px;
+        background: #fff;
+        box-shadow: 0 14px 38px rgba(15, 23, 42, 0.2);
+        padding: 14px;
       }
-      .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-      .form-grid-2 {
+
+      .dialog-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .dialog h2 {
+        font-size: 20px;
+      }
+
+      .dialog h3 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+
+      .close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+      }
+
+      .form-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
       }
-      .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-      .field input, .field select { width: 100%; }
-      .tabs { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
-      .tabs button.active { background: #eef5ff; border-color: #cfe2ff; }
-      .status-line { font-size: 13px; color: var(--muted); margin-left: 8px; }
-      @media (max-width: 1000px) {
-        .app { grid-template-columns: 1fr; }
-        .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
-        .bottom-tabs { left: 0; }
-        .kpis { grid-template-columns: 1fr 1fr; }
-        .grid { grid-template-columns: 1fr; }
+
+      .form-field label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin: 8px 0 10px;
+        flex-wrap: wrap;
+      }
+
+      .tabs .btn {
+        height: 34px;
+      }
+
+      .bank-card {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .dialog-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 1080px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .bottom-tabs {
+          left: 0;
+        }
+
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .filters-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .clients-filters {
+          flex-wrap: wrap;
+          align-items: center;
+        }
+
+        .clients-search {
+          width: 100%;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="app">
+    <div class="layout">
       <aside class="sidebar">
-        <div class="brand">Global Payment</div>
-        <div class="nav-item active" data-nav="dashboard">Dashboard</div>
-        <div class="nav-item" data-nav="clients">Clients</div>
-        <div class="nav-item" data-nav="developer">Developer</div>
-        <div class="nav-item" data-nav="team">Team</div>
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span>Global Payment</span>
+        </div>
+        <nav class="menu">
+          <div class="menu-item active" data-nav="dashboard"><span class="dot"></span>Dashboard</div>
+          <div class="menu-item" data-nav="clients"><span class="dot"></span>Clients</div>
+          <div class="menu-item" data-nav="developer"><span class="dot"></span>Developer</div>
+          <div class="menu-item" data-nav="team"><span class="dot"></span>Team</div>
+        </nav>
       </aside>
 
       <main class="main">
-        <section id="dashboard-view">
-          <div class="top">
+        <section id="dashboard" class="page active">
+          <div class="header">
             <h1>Dashboard</h1>
-            <span class="status-line" id="page-note"></span>
+            <div class="hint" id="hint"></div>
           </div>
 
           <div class="kpis">
-            <div class="card kpi"><div class="label">Total Transactions</div><div class="value">1,234</div></div>
-            <div class="card kpi"><div class="label">Success Rate</div><div class="value">98.5%</div></div>
-            <div class="card kpi"><div class="label">Transaction Volume</div><div class="value">$2.5MUSD</div></div>
-            <div class="card kpi"><div class="label">Active Clients</div><div class="value">45</div></div>
+            <div class="kpi">
+              <div class="kpi-icon"></div>
+              <div>
+                <div class="kpi-label">Total Transactions</div>
+                <div class="kpi-value">1,234</div>
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-icon"></div>
+              <div>
+                <div class="kpi-label">Success Rate</div>
+                <div class="kpi-value">98.5%</div>
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-icon"></div>
+              <div>
+                <div class="kpi-label">Transaction Volume</div>
+                <div class="kpi-value">$2.5MUSD</div>
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-icon"></div>
+              <div>
+                <div class="kpi-label">Active Clients</div>
+                <div class="kpi-value">45</div>
+              </div>
+            </div>
           </div>
 
-          <div class="card chart-wrap">
-            <div class="row space" style="margin-bottom: 8px;">
+          <div class="card chart-card">
+            <div class="row space" style="margin-bottom: 8px">
               <div class="row">
-                <button class="active" id="btn-tv">Transaction Value</button>
-                <button id="btn-fee">Trading Fees</button>
+                <button id="btn-tv" class="btn active">Transaction Value</button>
+                <button id="btn-fee" class="btn">Trading Fees</button>
               </div>
-              <div class="status-line">Timezone: Asia/Shanghai | 2026-01-14 to 2026-01-20</div>
+              <div class="small">Timezone: Asia/Shanghai &nbsp;&nbsp; 2026-01-14 &nbsp; To &nbsp; 2026-01-20</div>
             </div>
-            <svg id="chart" width="100%" height="200" viewBox="0 0 900 200" preserveAspectRatio="none">
-              <polyline id="chart-line" fill="none" stroke="#0a66c2" stroke-width="3" points="20,120 160,110 300,85 440,95 580,80 720,70 860,60"></polyline>
+            <svg width="100%" height="200" viewBox="0 0 900 200" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="20" y1="170" x2="880" y2="170" stroke="#e8eef7" />
+              <line x1="20" y1="130" x2="880" y2="130" stroke="#e8eef7" />
+              <line x1="20" y1="90" x2="880" y2="90" stroke="#e8eef7" />
+              <line x1="20" y1="50" x2="880" y2="50" stroke="#e8eef7" />
+              <polyline id="chart-line" fill="none" stroke="#2563eb" stroke-width="3" points="20,124 160,113 300,90 440,97 580,83 720,73 860,60"></polyline>
             </svg>
           </div>
 
           <div class="card filters">
-            <div class="grid">
-              <div><div class="status-line" style="margin:0 0 4px 0;">Search</div><input id="tx-search" placeholder="TX ID / Address / Client" /></div>
-              <div><div class="status-line" style="margin:0 0 4px 0;">Client</div><select><option>All Clients</option></select></div>
-              <div><div class="status-line" style="margin:0 0 4px 0;">Type</div><select><option>All Types</option></select></div>
-              <div><div class="status-line" style="margin:0 0 4px 0;">Status</div><select><option>All Status</option></select></div>
-              <div><div class="status-line" style="margin:0 0 4px 0;">Network</div><select><option>All Networks</option></select></div>
-              <div><div class="status-line" style="margin:0 0 4px 0;">Date Range</div><button style="width:100%; text-align:left;">Select dates</button></div>
+            <div class="filters-grid">
+              <div>
+                <p class="field-label">Search</p>
+                <input class="input" id="tx-search" placeholder="TX ID / Address / Client" />
+              </div>
+              <div>
+                <p class="field-label">Client</p>
+                <select class="select"><option>All Clients</option></select>
+              </div>
+              <div>
+                <p class="field-label">Type</p>
+                <select class="select"><option>All Types</option></select>
+              </div>
+              <div>
+                <p class="field-label">Status</p>
+                <select class="select"><option>All Status</option></select>
+              </div>
+              <div>
+                <p class="field-label">Network</p>
+                <select class="select"><option>All Networks</option></select>
+              </div>
+              <div>
+                <p class="field-label">Date Range</p>
+                <div class="input-fake">Select dates</div>
+              </div>
             </div>
-            <div class="row" style="margin-top: 10px;">
-              <button class="btn-primary" id="tx-search-btn">Search</button>
-              <button id="tx-reset-btn">Reset</button>
+            <div class="row" style="margin-top: 10px">
+              <button id="search-btn" class="btn primary">Search</button>
+              <button id="reset-btn" class="btn">Reset</button>
             </div>
           </div>
 
-          <div class="card table-wrap">
-            <div class="row space" style="margin-bottom: 8px;"><h2>Recent Transactions</h2><button id="export-btn">Export</button></div>
+          <div class="card table-card">
+            <div class="row space" style="margin-bottom: 8px">
+              <h2>Recent Transactions</h2>
+              <button id="export-btn" class="btn">Export</button>
+            </div>
             <table>
               <thead>
-                <tr><th>Created At</th><th>TX ID</th><th>Payer</th><th>Recipient</th><th>Type</th><th>Send Amount</th><th>Receive Amount</th><th>Fee</th><th>Network</th><th>Status</th><th>Action</th></tr>
+                <tr>
+                  <th>Created At</th>
+                  <th>TX ID</th>
+                  <th>Payer</th>
+                  <th>Recipient</th>
+                  <th>Type</th>
+                  <th>Send Amount</th>
+                  <th>Receive Amount</th>
+                  <th>Fee</th>
+                  <th>Network</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
               </thead>
               <tbody>
-                <tr><td>2026-01-14 15:32</td><td>TX_28374659</td><td>john.doe@email.com</td><td>0x742d...8bEF8</td><td>Onramp</td><td>$5,000.00 USD</td><td>4,985.00 USDT</td><td>$15.00</td><td>ETH</td><td><span class="pill ok">Completed</span></td><td><button class="tx-view" data-id="TX_28374659">View</button></td></tr>
-                <tr><td>2026-01-14 14:18</td><td>TX_28374658</td><td>alice.wang@corp.cn</td><td>0x8a3f...2cD41</td><td>Swap</td><td>2,500.00 USDT</td><td>0.89 ETH</td><td>2.50 USDT</td><td>ETH</td><td><span class="pill warn">Pending</span></td><td><button class="tx-view" data-id="TX_28374658">View</button></td></tr>
-                <tr><td>2026-01-14 12:45</td><td>TX_28374657</td><td>TJYs7f...V9zV</td><td>HSBC ****4567</td><td>Offramp</td><td>10,000.00 USDT</td><td>$9,965.00 USD</td><td>$35.00</td><td>TRON</td><td><span class="pill warn">Processing</span></td><td><button class="tx-view" data-id="TX_28374657">View</button></td></tr>
-                <tr><td>2026-01-14 11:22</td><td>TX_28374656</td><td>0x5b2e...9fA23</td><td>7xKXt...AsU</td><td>Bridge</td><td>5,000.00 USDC</td><td>4,998.00 USDC</td><td>2.00 USDC</td><td>ETH → SOL</td><td><span class="pill bad">Failed</span></td><td><button class="tx-view" data-id="TX_28374656">View</button></td></tr>
-                <tr><td>2026-01-14 10:05</td><td>TX_28374655</td><td>david.lee@fin.sg</td><td>8sYm3...pQr7</td><td>Onramp</td><td>$25,000.00 USD</td><td>24,925.00 USDC</td><td>$75.00</td><td></td><td></td><td><button class="tx-view" data-id="TX_28374655">View</button></td></tr>
+                <tr>
+                  <td>2026-01-14 15:32</td>
+                  <td>TX_28374659</td>
+                  <td>john.doe@email.com</td>
+                  <td>0x742d...8bEF8</td>
+                  <td>Onramp</td>
+                  <td>$5,000.00 USD</td>
+                  <td>4,985.00 USDT</td>
+                  <td>$15.00</td>
+                  <td>ETH</td>
+                  <td><span class="status ok">Completed</span></td>
+                  <td><button class="btn tx-view" data-id="TX_28374659">View</button></td>
+                </tr>
+                <tr>
+                  <td>2026-01-14 14:18</td>
+                  <td>TX_28374658</td>
+                  <td>alice.wang@corp.cn</td>
+                  <td>0x8a3f...2cD41</td>
+                  <td>Swap</td>
+                  <td>2,500.00 USDT</td>
+                  <td>0.89 ETH</td>
+                  <td>2.50 USDT</td>
+                  <td>ETH</td>
+                  <td><span class="status warn">Pending</span></td>
+                  <td><button class="btn tx-view" data-id="TX_28374658">View</button></td>
+                </tr>
+                <tr>
+                  <td>2026-01-14 12:45</td>
+                  <td>TX_28374657</td>
+                  <td>TJYs7f...V9zV</td>
+                  <td>HSBC ****4567</td>
+                  <td>Offramp</td>
+                  <td>10,000.00 USDT</td>
+                  <td>$9,965.00 USD</td>
+                  <td>$35.00</td>
+                  <td>TRON</td>
+                  <td><span class="status warn">Processing</span></td>
+                  <td><button class="btn tx-view" data-id="TX_28374657">View</button></td>
+                </tr>
+                <tr>
+                  <td>2026-01-14 11:22</td>
+                  <td>TX_28374656</td>
+                  <td>0x5b2e...9fA23</td>
+                  <td>7xKXt...AsU</td>
+                  <td>Bridge</td>
+                  <td>5,000.00 USDC</td>
+                  <td>4,998.00 USDC</td>
+                  <td>2.00 USDC</td>
+                  <td>ETH → SOL</td>
+                  <td><span class="status bad">Failed</span></td>
+                  <td><button class="btn tx-view" data-id="TX_28374656">View</button></td>
+                </tr>
+                <tr>
+                  <td>2026-01-14 10:05</td>
+                  <td>TX_28374655</td>
+                  <td>david.lee@fin.sg</td>
+                  <td>8sYm3...pQr7</td>
+                  <td>Onramp</td>
+                  <td>$25,000.00 USD</td>
+                  <td>24,925.00 USDC</td>
+                  <td>$75.00</td>
+                  <td></td>
+                  <td></td>
+                  <td><button class="btn tx-view" data-id="TX_28374655">View</button></td>
+                </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <section id="clients-view" class="hidden">
-          <div class="clients-top">
+        <section id="clients" class="page">
+          <div class="clients-head">
             <h1>Clients</h1>
-            <button class="btn-primary" id="add-client-btn">Add Sub-Client</button>
+            <button id="add-sub-client" class="btn primary">Add Sub-Client</button>
           </div>
+
           <div class="card filters">
-            <div class="row" style="gap:10px; align-items:flex-end;">
-              <div style="min-width: 330px;"><div class="status-line" style="margin:0 0 4px 0;">Search</div><input id="merchant-search" placeholder="Merchant name / ID" /></div>
-              <div><div class="status-line" style="margin:0 0 4px 0;">Status</div><select><option>All Status</option></select></div>
-              <button class="btn-primary">Search</button><button>Reset</button>
+            <div class="clients-filters">
+              <div class="clients-search">
+                <p class="field-label">Search</p>
+                <input class="input" placeholder="Merchant name / ID" />
+              </div>
+              <div>
+                <p class="field-label">Status</p>
+                <select class="select"><option>All Status</option></select>
+              </div>
+              <button class="btn primary">Search</button>
+              <button class="btn">Reset</button>
             </div>
           </div>
-          <div class="card table-wrap">
-            <h2 style="margin-bottom: 8px;">Clients</h2>
+
+          <div class="card table-card">
+            <h2 style="margin-bottom: 8px">Clients</h2>
             <table>
-              <thead><tr><th>Status</th><th>Merchant</th><th>Merchant ID</th><th>Created</th><th>KYB Status</th><th>Bank Accounts</th><th>Action</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Merchant</th>
+                  <th>Merchant ID</th>
+                  <th>Created</th>
+                  <th>KYB Status</th>
+                  <th>Bank Accounts</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td><span class="pill ok">Active</span></td><td>TechShop Pro</td><td>M_001</td><td>2025-10-15</td><td>Verified</td><td>1 accounts</td><td><button class="client-view" data-merchant="TechShop Pro">View</button> <button class="kyb-view" data-merchant="TechShop Pro">View KYB</button></td></tr>
-                <tr><td><span class="pill ok">Active</span></td><td>GameStore</td><td>M_002</td><td>2025-10-20</td><td>Verified</td><td>0 accounts</td><td><button class="client-view" data-merchant="GameStore">View</button> <button class="kyb-view" data-merchant="GameStore">View KYB</button></td></tr>
-                <tr><td><span class="pill ok">Active</span></td><td>Digital Goods</td><td>M_003</td><td>2025-11-01</td><td>Pending</td><td>0 accounts</td><td><button class="client-view" data-merchant="Digital Goods">View</button> <button class="kyb-view" data-merchant="Digital Goods">KYB</button></td></tr>
+                <tr>
+                  <td><span class="status ok">Active</span></td>
+                  <td>TechShop Pro</td>
+                  <td>M_001</td>
+                  <td>2025-10-15</td>
+                  <td>Verified</td>
+                  <td>1 accounts</td>
+                  <td><button class="btn client-view" data-merchant="TechShop Pro">View</button> <button class="btn kyb-view" data-merchant="TechShop Pro">View KYB</button></td>
+                </tr>
+                <tr>
+                  <td><span class="status ok">Active</span></td>
+                  <td>GameStore</td>
+                  <td>M_002</td>
+                  <td>2025-10-20</td>
+                  <td>Verified</td>
+                  <td>0 accounts</td>
+                  <td><button class="btn client-view" data-merchant="GameStore">View</button> <button class="btn kyb-view" data-merchant="GameStore">View KYB</button></td>
+                </tr>
+                <tr>
+                  <td><span class="status ok">Active</span></td>
+                  <td>Digital Goods</td>
+                  <td>M_003</td>
+                  <td>2025-11-01</td>
+                  <td>Pending</td>
+                  <td>0 accounts</td>
+                  <td><button class="btn client-view" data-merchant="Digital Goods">View</button> <button class="btn kyb-view" data-merchant="Digital Goods">KYB</button></td>
+                </tr>
               </tbody>
             </table>
+            <div class="row space" style="margin-top: 10px">
+              <div class="small">Rows per page 50</div>
+              <div class="small">Page 1 of 1 (3 total records)</div>
+            </div>
           </div>
         </section>
       </main>
     </div>
 
     <div class="bottom-tabs">
-      <div class="tab-link active">Global Payment PRD</div>
-      <div class="tab-link">W Checkout / W Payin-PayOut PRD</div>
-      <div class="tab-link">⟳ Changelog...</div>
+      <div class="bottom-tab active">Global Payment PRD</div>
+      <div class="bottom-tab">W Checkout / W Payin-PayOut PRD</div>
+      <div class="bottom-tab">⟳ Changelog...</div>
     </div>
 
-    <div class="overlay" id="overlay">
-      <div class="modal" id="modal"></div>
+    <div id="overlay" class="overlay" aria-hidden="true">
+      <div id="dialog" class="dialog"></div>
     </div>
 
     <script>
       const overlay = document.getElementById('overlay');
-      const modal = document.getElementById('modal');
-      const dashboardView = document.getElementById('dashboard-view');
-      const clientsView = document.getElementById('clients-view');
-      const pageNote = document.getElementById('page-note');
+      const dialog = document.getElementById('dialog');
+      const hint = document.getElementById('hint');
+      const pageDashboard = document.getElementById('dashboard');
+      const pageClients = document.getElementById('clients');
 
-      function openModal(html) {
-        modal.innerHTML = html;
+      function showModal(html) {
+        dialog.innerHTML = html;
         overlay.style.display = 'flex';
-        modal.querySelectorAll('[data-close]').forEach((el) => {
-          el.addEventListener('click', () => (overlay.style.display = 'none'));
+        dialog.querySelectorAll('[data-close]').forEach((node) => {
+          node.addEventListener('click', () => {
+            overlay.style.display = 'none';
+          });
         });
       }
 
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) overlay.style.display = 'none';
+      overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) {
+          overlay.style.display = 'none';
+        }
       });
 
-      document.querySelectorAll('.nav-item').forEach((el) => {
-        el.addEventListener('click', () => {
-          document.querySelectorAll('.nav-item').forEach((x) => x.classList.remove('active'));
-          el.classList.add('active');
-          const nav = el.dataset.nav;
+      function showDashboard() {
+        pageDashboard.classList.add('active');
+        pageClients.classList.remove('active');
+      }
+
+      function showClients() {
+        pageDashboard.classList.remove('active');
+        pageClients.classList.add('active');
+      }
+
+      document.querySelectorAll('.menu-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.menu-item').forEach((node) => node.classList.remove('active'));
+          item.classList.add('active');
+          const nav = item.dataset.nav;
           if (nav === 'dashboard') {
-            dashboardView.classList.remove('hidden');
-            clientsView.classList.add('hidden');
-            pageNote.textContent = '';
-            return;
+            showDashboard();
+            hint.textContent = '';
+          } else {
+            showClients();
+            hint.textContent = nav === 'clients' ? '' : 'Current artifact maps this menu to Clients.';
           }
-          // Match current source behavior: Developer/Team route to Clients content.
-          dashboardView.classList.add('hidden');
-          clientsView.classList.remove('hidden');
-          pageNote.textContent = nav === 'clients' ? '' : 'Current artifact maps this menu to Clients.';
         });
       });
 
       const txSearch = document.getElementById('tx-search');
-      document.getElementById('tx-search-btn').addEventListener('click', () => {
-        pageNote.textContent = txSearch.value ? `Search applied: ${txSearch.value}` : 'Search applied';
+      document.getElementById('search-btn').addEventListener('click', () => {
+        hint.textContent = txSearch.value ? `Search applied: ${txSearch.value}` : 'Search applied';
       });
-      document.getElementById('tx-reset-btn').addEventListener('click', () => {
-        // Intentionally keep value to match observed artifact behavior.
-        pageNote.textContent = 'Reset clicked (input retained to mirror source behavior).';
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        hint.textContent = 'Reset clicked (input retained to mirror source behavior).';
       });
+
       document.getElementById('export-btn').addEventListener('click', () => {
-        pageNote.textContent = 'Export triggered.';
+        hint.textContent = 'Export triggered.';
       });
 
-      const line = document.getElementById('chart-line');
-      document.getElementById('btn-tv').addEventListener('click', () => {
-        line.setAttribute('points', '20,120 160,110 300,85 440,95 580,80 720,70 860,60');
-      });
-      document.getElementById('btn-fee').addEventListener('click', () => {
-        line.setAttribute('points', '20,140 160,132 300,120 440,112 580,106 720,99 860,92');
+      const chartLine = document.getElementById('chart-line');
+      const btnTv = document.getElementById('btn-tv');
+      const btnFee = document.getElementById('btn-fee');
+
+      btnTv.addEventListener('click', () => {
+        btnTv.classList.add('active');
+        btnFee.classList.remove('active');
+        chartLine.setAttribute('points', '20,124 160,113 300,90 440,97 580,83 720,73 860,60');
       });
 
-      document.querySelectorAll('.tx-view').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          pageNote.textContent = `View clicked for ${btn.dataset.id} (no detail modal in source).`;
+      btnFee.addEventListener('click', () => {
+        btnFee.classList.add('active');
+        btnTv.classList.remove('active');
+        chartLine.setAttribute('points', '20,144 160,136 300,124 440,116 580,109 720,102 860,94');
+      });
+
+      document.querySelectorAll('.tx-view').forEach((button) => {
+        button.addEventListener('click', () => {
+          hint.textContent = `View clicked for ${button.dataset.id} (no detail modal in source).`;
         });
       });
 
-      document.getElementById('add-client-btn').addEventListener('click', () => {
-        openModal(`
-          <div class="modal-head"><h2>Create Sub-Client</h2><button data-close>✕</button></div>
+      document.querySelectorAll('.bottom-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.bottom-tab').forEach((node) => node.classList.remove('active'));
+          tab.classList.add('active');
+          hint.textContent = 'Bottom PRD switch clicked (current source keeps the same main page).';
+        });
+      });
+
+      document.getElementById('add-sub-client').addEventListener('click', () => {
+        showModal(`
+          <div class="dialog-head">
+            <h2>Create Sub-Client</h2>
+            <button class="btn close" data-close>✕</button>
+          </div>
+
           <h3>Basic Information</h3>
-          <div class="form-grid-2" style="margin:8px 0 14px;">
-            <div class="field"><label>Full Name*</label><input placeholder="e.g. Trade Group"></div>
-            <div class="field"><label>Username*</label><input placeholder="e.g. Leo Dan"></div>
-            <div class="field"><label>Client Type*</label><select><option>Please select</option><option>Corporate</option><option>Individual</option></select></div>
-            <div class="field"><label>Date of Birth*</label><input></div>
+          <div class="form-grid" style="margin-bottom: 14px">
+            <div class="form-field"><label>Full Name*</label><input class="input" placeholder="e.g. Trade Group"></div>
+            <div class="form-field"><label>Username*</label><input class="input" placeholder="e.g. Leo Dan"></div>
+            <div class="form-field"><label>Client Type*</label><select class="select"><option>Please select</option><option>Corporate</option><option>Individual</option></select></div>
+            <div class="form-field"><label>Date of Birth*</label><input class="input"></div>
           </div>
+
           <h3>Contact Information</h3>
-          <div class="form-grid-2" style="margin:8px 0 14px;">
-            <div class="field"><label>Email Address*</label><input placeholder="e.g. sub01@business.io"></div>
-            <div class="field"><label>Mobile Number*</label><input placeholder="e.g. +65 1091761271"></div>
+          <div class="form-grid" style="margin-bottom: 14px">
+            <div class="form-field"><label>Email Address*</label><input class="input" placeholder="e.g. sub01@business.io"></div>
+            <div class="form-field"><label>Mobile Number*</label><input class="input" placeholder="e.g. +65 1091761271"></div>
           </div>
+
           <h3>Address Information</h3>
-          <div class="form-grid-2" style="margin:8px 0 14px;">
-            <div class="field"><label>Country*</label><select><option>Please select</option><option>United States</option><option>Singapore</option><option>United Kingdom</option><option>Hong Kong</option></select></div>
-            <div class="field"><label>State / Province*</label><input placeholder="e.g. CA"></div>
-            <div class="field"><label>City*</label><input placeholder="e.g. Los Angeles"></div>
-            <div class="field"><label>Postal Code*</label><input placeholder="e.g. 11970"></div>
-            <div class="field" style="grid-column: 1 / -1;"><label>Street Address*</label><input placeholder="e.g. 417 N St Louis St"></div>
+          <div class="form-grid">
+            <div class="form-field"><label>Country*</label><select class="select"><option>Please select</option><option>United States</option><option>Singapore</option><option>United Kingdom</option><option>Hong Kong</option></select></div>
+            <div class="form-field"><label>State / Province*</label><input class="input" placeholder="e.g. CA"></div>
+            <div class="form-field"><label>City*</label><input class="input" placeholder="e.g. Los Angeles"></div>
+            <div class="form-field"><label>Postal Code*</label><input class="input" placeholder="e.g. 11970"></div>
+            <div class="form-field" style="grid-column: 1 / -1"><label>Street Address*</label><input class="input" placeholder="e.g. 417 N St Louis St"></div>
           </div>
-          <div class="row" style="justify-content:flex-end;"><button data-close>Cancel</button><button class="btn-primary">Create Sub-Client</button></div>
+
+          <div class="dialog-footer">
+            <button class="btn" data-close>Cancel</button>
+            <button class="btn primary">Create Sub-Client</button>
+          </div>
         `);
       });
 
-      document.querySelectorAll('.client-view').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          openModal(`
-            <div class="modal-head"><h2>Client Details</h2><button data-close>✕</button></div>
-            <div class="tabs"><button class="active" id="tab-ci">Client Info</button><button id="tab-ba">Bank Accounts (1)</button></div>
-            <div id="pane-ci">
-              <div class="form-grid-2">
-                <div><strong>Full Name</strong><div>${btn.dataset.merchant}</div></div>
-                <div><strong>Email</strong><div>tech@shop.com</div></div>
-                <div><strong>Client Type</strong><div>Corporate</div></div>
-                <div><strong>Status</strong><div>Active</div></div>
-                <div><strong>Country</strong><div>USA</div></div>
-                <div><strong>Created</strong><div>2025-10-15</div></div>
+      document.querySelectorAll('.client-view').forEach((button) => {
+        button.addEventListener('click', () => {
+          showModal(`
+            <div class="dialog-head">
+              <h2>Client Details</h2>
+              <button class="btn close" data-close>✕</button>
+            </div>
+
+            <div class="tabs">
+              <button id="tab-client-info" class="btn active">Client Info</button>
+              <button id="tab-bank" class="btn">Bank Accounts (1)</button>
+            </div>
+
+            <div id="pane-client-info">
+              <div class="form-grid">
+                <div><div class="small">Full Name</div><div>${button.dataset.merchant}</div></div>
+                <div><div class="small">Email</div><div>tech@shop.com</div></div>
+                <div><div class="small">Client Type</div><div>Corporate</div></div>
+                <div><div class="small">Status</div><div>Active</div></div>
+                <div><div class="small">Country</div><div>USA</div></div>
+                <div><div class="small">Created</div><div>2025-10-15</div></div>
               </div>
             </div>
-            <div id="pane-ba" class="hidden">
-              <h3 style="margin-bottom: 8px;">External Bank Accounts</h3>
-              <div class="card" style="padding:12px;">TechShop Pro Inc · Wire · Default · ****1234 (USA) · SWIFT: CHASUS33</div>
+
+            <div id="pane-bank" class="hidden">
+              <h3>External Bank Accounts</h3>
+              <div class="bank-card">TechShop Pro Inc · Wire · Default · ****1234 · USA · SWIFT: CHASUS33</div>
             </div>
-            <div class="row" style="justify-content:flex-end; margin-top:10px;"><button data-close>Close</button></div>
+
+            <div class="dialog-footer">
+              <button class="btn" data-close>Close</button>
+            </div>
           `);
-          const tabCi = document.getElementById('tab-ci');
-          const tabBa = document.getElementById('tab-ba');
-          const paneCi = document.getElementById('pane-ci');
-          const paneBa = document.getElementById('pane-ba');
-          tabCi.addEventListener('click', () => {
-            tabCi.classList.add('active'); tabBa.classList.remove('active');
-            paneCi.classList.remove('hidden'); paneBa.classList.add('hidden');
+
+          const tabClientInfo = document.getElementById('tab-client-info');
+          const tabBank = document.getElementById('tab-bank');
+          const paneClientInfo = document.getElementById('pane-client-info');
+          const paneBank = document.getElementById('pane-bank');
+
+          tabClientInfo.addEventListener('click', () => {
+            tabClientInfo.classList.add('active');
+            tabBank.classList.remove('active');
+            paneClientInfo.classList.remove('hidden');
+            paneBank.classList.add('hidden');
           });
-          tabBa.addEventListener('click', () => {
-            tabBa.classList.add('active'); tabCi.classList.remove('active');
-            paneBa.classList.remove('hidden'); paneCi.classList.add('hidden');
+
+          tabBank.addEventListener('click', () => {
+            tabBank.classList.add('active');
+            tabClientInfo.classList.remove('active');
+            paneBank.classList.remove('hidden');
+            paneClientInfo.classList.add('hidden');
           });
         });
       });
 
-      document.querySelectorAll('.kyb-view').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          openModal(`
-            <div class="modal-head"><h2>KYB Verification</h2><button data-close>✕</button></div>
-            <div style="font-size:14px; margin-bottom:8px;"><strong>${btn.dataset.merchant}</strong> · tech@shop.com</div>
-            <div class="tabs">
-              <button class="active" data-k="c">Company Details</button>
-              <button data-k="d">Directors</button>
-              <button data-k="r">Representatives</button>
-              <button data-k="b">Business Info</button>
-              <button data-k="o">Beneficial Owners</button>
+      document.querySelectorAll('.kyb-view').forEach((button) => {
+        button.addEventListener('click', () => {
+          showModal(`
+            <div class="dialog-head">
+              <h2>KYB Verification</h2>
+              <button class="btn close" data-close>✕</button>
             </div>
-            <div id="kyb-panel"></div>
-            <div class="row" style="justify-content:flex-end; margin-top:10px;"><button>Save Draft</button><button data-close>Cancel</button><button class="btn-primary">Submit KYB</button></div>
+
+            <div style="font-size: 14px; margin-bottom: 10px"><strong>${button.dataset.merchant}</strong> · tech@shop.com</div>
+
+            <div class="tabs">
+              <button class="btn active" data-k="company">Company Details</button>
+              <button class="btn" data-k="directors">Directors</button>
+              <button class="btn" data-k="representatives">Representatives</button>
+              <button class="btn" data-k="business">Business Info</button>
+              <button class="btn" data-k="owners">Beneficial Owners</button>
+            </div>
+
+            <div id="kyb-content"></div>
+
+            <div class="dialog-footer">
+              <button class="btn">Save Draft</button>
+              <button class="btn" data-close>Cancel</button>
+              <button class="btn primary">Submit KYB</button>
+            </div>
           `);
 
-          const panel = document.getElementById('kyb-panel');
-          const tpl = {
-            c: '<h3>Company Information</h3><p>Legal Name, Business Name, Registration Number, Incorporation Date, Place and Address.</p><h3>Company Contact</h3><p>Email Address, Phone Number.</p>',
-            d: '<h3>Director Details</h3><p>List of directors and identifying data.</p>',
-            r: '<h3>Authorized Representatives</h3><p>Representative identity and role mapping.</p>',
-            b: '<h3>Business Information</h3><p>Business model and jurisdictions.</p><h3>Source of Wealth</h3><p>Entity wealth origins.</p><h3>Source of Funds</h3><p>Funds used in operations.</p><h3>Third Party Relationships</h3><p>Critical counterparties and dependencies.</p>',
-            o: '<h3>Beneficial Owners</h3><p>UBO list and ownership percentages.</p>'
+          const content = document.getElementById('kyb-content');
+          const templates = {
+            company: '<h3>Company Information</h3><p class="small">Legal Name, Business Name, Registration Number, Incorporation Date, Place of Incorporation and Registered Address.</p><h3 style="margin-top: 10px">Company Contact</h3><p class="small">Email Address and Phone Number.</p>',
+            directors: '<h3>Director Details</h3><p class="small">Director list and key identity fields.</p>',
+            representatives: '<h3>Authorized Representatives</h3><p class="small">Representatives and authority scope.</p>',
+            business: '<h3>Business Information</h3><p class="small">Business model and jurisdictions.</p><h3 style="margin-top: 10px">Source of Wealth</h3><p class="small">Primary wealth channels.</p><h3 style="margin-top: 10px">Source of Funds</h3><p class="small">Incoming fund categories.</p><h3 style="margin-top: 10px">Third Party Relationships</h3><p class="small">Critical external relationships.</p>',
+            owners: '<h3>Beneficial Owners</h3><p class="small">Ultimate beneficial owners and ownership percentages.</p>'
           };
-          panel.innerHTML = tpl.c;
-          modal.querySelectorAll('[data-k]').forEach((tab) => {
+
+          content.innerHTML = templates.company;
+
+          dialog.querySelectorAll('[data-k]').forEach((tab) => {
             tab.addEventListener('click', () => {
-              modal.querySelectorAll('[data-k]').forEach((x) => x.classList.remove('active'));
+              dialog.querySelectorAll('[data-k]').forEach((node) => node.classList.remove('active'));
               tab.classList.add('active');
-              panel.innerHTML = tpl[tab.dataset.k];
+              content.innerHTML = templates[tab.dataset.k];
             });
           });
-        });
-      });
-
-      document.querySelectorAll('.tab-link').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.tab-link').forEach((x) => x.classList.remove('active'));
-          tab.classList.add('active');
-          pageNote.textContent = 'Bottom PRD switch clicked (current source keeps the same main page).';
         });
       });
     </script>
