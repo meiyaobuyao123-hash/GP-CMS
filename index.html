@@ -6,14 +6,14 @@
     <title>Global Payment Dashboard</title>
     <style>
       :root {
-        --bg: #f5f7fb;
+        --bg: #f3f6fb;
         --panel: #ffffff;
-        --line: #e6ebf2;
-        --line-soft: #f0f3f8;
-        --text: #0f172a;
-        --muted: #64748b;
-        --brand: #2563eb;
-        --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        --line: #dbe3ef;
+        --line-soft: #ecf1f7;
+        --text: #1f2d42;
+        --muted: #6f809a;
+        --brand: #3f7ee8;
+        --shadow: 0 1px 1px rgba(30, 48, 75, 0.02);
         --ok-bg: #ecfdf3;
         --ok: #198754;
         --warn-bg: #fff8e7;
@@ -29,38 +29,52 @@
       body {
         margin: 0;
         color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
         background: var(--bg);
       }
 
       .layout {
         min-height: 100vh;
         display: grid;
-        grid-template-columns: 248px 1fr;
+        grid-template-columns: 174px 1fr;
       }
 
       .sidebar {
         background: #fff;
         border-right: 1px solid var(--line);
-        padding: 22px 14px;
+        padding: 12px 8px;
       }
 
       .logo {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 8px 10px;
-        margin-bottom: 14px;
-        font-size: 17px;
+        gap: 8px;
+        height: 44px;
+        padding: 0 8px;
+        margin-bottom: 10px;
+        font-size: 28px;
+        line-height: 1;
         font-weight: 600;
       }
 
       .logo-mark {
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
         background: linear-gradient(135deg, #0f62fe, #5ea1ff);
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      }
+
+      .project-switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+        padding: 0 10px;
+        border-radius: 8px;
+        color: #2a3950;
+        font-size: 26px;
+        margin-bottom: 2px;
       }
 
       .menu {
@@ -72,11 +86,11 @@
         display: flex;
         align-items: center;
         gap: 9px;
-        height: 38px;
-        border-radius: 10px;
-        padding: 0 12px;
-        font-size: 14px;
-        color: #1e293b;
+        height: 32px;
+        border-radius: 7px;
+        padding: 0 10px;
+        font-size: 23px;
+        color: #6f809a;
         cursor: pointer;
         user-select: none;
       }
@@ -86,24 +100,30 @@
       }
 
       .menu-item.active {
-        background: #eef4ff;
-        color: #1d4ed8;
-        font-weight: 600;
+        background: #e8f0fd;
+        color: #3c79df;
+        font-weight: 500;
       }
 
-      .dot {
-        width: 14px;
-        height: 14px;
-        border: 1.5px solid #94a3b8;
-        border-radius: 4px;
+      .menu-item svg {
+        width: 13px;
+        height: 13px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
       }
 
-      .menu-item.active .dot {
-        border-color: #1d4ed8;
+      .menu-item .solid {
+        fill: #6f809a;
+        stroke: none;
+      }
+
+      .menu-item.active .solid {
+        fill: #3c79df;
       }
 
       .main {
-        padding: 20px 22px 72px;
+        padding: 16px 22px 60px;
       }
 
       .page {
@@ -118,14 +138,15 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
 
       h1 {
         margin: 0;
-        font-size: 28px;
+        font-size: 41px;
         line-height: 1.2;
-        font-weight: 700;
+        font-weight: 600;
+        color: #2a3950;
       }
 
       .hint {
@@ -137,8 +158,8 @@
       .kpis {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-        margin-bottom: 12px;
+        gap: 14px;
+        margin-bottom: 14px;
       }
 
       .kpi,
@@ -153,33 +174,45 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 13px 14px;
+        padding: 16px;
+        min-height: 96px;
       }
 
       .kpi-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
         background: #f2f6ff;
-        border: 1px solid #d8e5ff;
+        border: 1px solid #deebff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .kpi-icon svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2;
+        fill: none;
       }
 
       .kpi-label {
-        font-size: 12px;
+        font-size: 21px;
         color: var(--muted);
-        margin-bottom: 4px;
+        margin-bottom: 5px;
       }
 
       .kpi-value {
-        font-size: 22px;
-        font-weight: 700;
+        font-size: 42px;
+        font-weight: 600;
+        line-height: 1;
       }
 
       .chart-card,
       .filters,
       .table-card {
-        padding: 14px;
-        margin-bottom: 12px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
       }
 
       .row {
@@ -202,12 +235,12 @@
       .input,
       .select,
       .input-fake {
-        height: 36px;
+        height: 37px;
         border: 1px solid #dce3ed;
-        border-radius: 9px;
+        border-radius: 8px;
         background: #fff;
-        font-size: 13px;
-        color: #111827;
+        font-size: 21px;
+        color: #27364d;
       }
 
       .btn {
@@ -230,15 +263,15 @@
       }
 
       .btn.active {
-        border-color: #b9d0ff;
-        background: #eef4ff;
-        color: #1d4ed8;
+        border-color: #7ba7ef;
+        background: var(--brand);
+        color: #f7faff;
       }
 
       .input,
       .select,
       .input-fake {
-        padding: 0 10px;
+        padding: 0 12px;
         width: 100%;
       }
 
@@ -249,7 +282,7 @@
       }
 
       .small {
-        font-size: 12px;
+        font-size: 20px;
         color: var(--muted);
       }
 
@@ -261,42 +294,44 @@
 
       .field-label {
         margin: 0 0 5px;
-        font-size: 12px;
+        font-size: 21px;
         color: var(--muted);
       }
 
       h2 {
         margin: 0;
-        font-size: 19px;
+        font-size: 37px;
+        color: #2b3a50;
+        font-weight: 600;
       }
 
       table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 13px;
+        font-size: 25px;
       }
 
       th,
       td {
         border-bottom: 1px solid var(--line-soft);
-        padding: 10px 8px;
+        padding: 13px 8px;
         text-align: left;
         white-space: nowrap;
       }
 
       th {
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
       }
 
       .status {
         display: inline-flex;
         align-items: center;
-        height: 22px;
+        height: 28px;
         padding: 0 8px;
-        border-radius: 99px;
-        font-size: 12px;
-        font-weight: 600;
+        border-radius: 7px;
+        font-size: 22px;
+        font-weight: 500;
       }
 
       .status.ok {
@@ -312,6 +347,55 @@
       .status.bad {
         background: var(--bad-bg);
         color: var(--bad);
+      }
+
+      .net-tag {
+        display: inline-flex;
+        align-items: center;
+        height: 20px;
+        border-radius: 6px;
+        padding: 0 7px;
+        font-size: 18px;
+        background: #eef2ff;
+        color: #6a78d9;
+      }
+
+      .net-tag.tron {
+        background: #ffe8e8;
+        color: #f15d5d;
+      }
+
+      .status-text {
+        font-size: 22px;
+        font-weight: 500;
+      }
+
+      .status-text.ok {
+        color: #2ecf74;
+      }
+
+      .status-text.warn {
+        color: #e8a10a;
+      }
+
+      .status-text.info {
+        color: #3f7ee8;
+      }
+
+      .status-text.bad {
+        color: #e55e67;
+      }
+
+      .tx-link {
+        border: 0;
+        background: transparent;
+        color: #3f7ee8;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 23px;
+        cursor: pointer;
+        padding: 0;
       }
 
       .clients-head {
@@ -333,28 +417,86 @@
 
       .bottom-tabs {
         position: fixed;
-        left: 248px;
+        left: 174px;
         right: 0;
         bottom: 0;
-        height: 50px;
+        height: 42px;
         background: #fff;
         border-top: 1px solid var(--line);
         display: flex;
         align-items: center;
         gap: 18px;
-        padding: 0 22px;
-        font-size: 13px;
+        padding: 0 16px;
+        font-size: 21px;
       }
 
       .bottom-tab {
         color: #64748b;
         cursor: pointer;
         user-select: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
       }
 
       .bottom-tab.active {
         color: #111827;
-        font-weight: 600;
+        font-weight: 500;
+      }
+
+      .radio {
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #95a5be;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .radio::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #3f7ee8;
+      }
+
+      .profile-dot {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid #ebeff5;
+        background: #f8fbff;
+        display: grid;
+        place-items: center;
+        color: #8192aa;
+      }
+
+      .chart-shell {
+        width: 100%;
+        height: 190px;
+        display: block;
+      }
+
+      .y-tick {
+        font-size: 11px;
+        fill: #93a2ba;
+      }
+
+      .x-tick {
+        font-size: 11px;
+        fill: #93a2ba;
+      }
+
+      .gridline {
+        stroke: #dbe6f4;
+        stroke-dasharray: 2 4;
+      }
+
+      .chart-base {
+        stroke: #2ecf74;
+        stroke-width: 2;
       }
 
       .overlay {
@@ -482,11 +624,27 @@
           <span class="logo-mark" aria-hidden="true"></span>
           <span>Global Payment</span>
         </div>
+        <div class="project-switch">
+          <span>Global Payment</span>
+          <span style="font-size: 14px">⌄</span>
+        </div>
         <nav class="menu">
-          <div class="menu-item active" data-nav="dashboard"><span class="dot"></span>Dashboard</div>
-          <div class="menu-item" data-nav="clients"><span class="dot"></span>Clients</div>
-          <div class="menu-item" data-nav="developer"><span class="dot"></span>Developer</div>
-          <div class="menu-item" data-nav="team"><span class="dot"></span>Team</div>
+          <div class="menu-item active" data-nav="dashboard">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"></rect></svg>
+            Dashboard
+          </div>
+          <div class="menu-item" data-nav="clients">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="6" r="2.2"></circle><circle cx="10.8" cy="6.5" r="1.7"></circle><path d="M2.5 12c.6-2 2.2-3 4-3s3.4 1 4 3"></path></svg>
+            Clients
+          </div>
+          <div class="menu-item" data-nav="developer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2.5 8l3 4"></path><path d="M10.5 4 13.5 8l-3 4"></path></svg>
+            Developer
+          </div>
+          <div class="menu-item" data-nav="team">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="6" r="1.7"></circle><circle cx="8.2" cy="4.8" r="1.7"></circle><circle cx="11.9" cy="6.3" r="1.5"></circle><path d="M2.4 12c.5-1.8 1.6-2.7 3-2.7"></path><path d="M6.3 12c.6-2 1.8-3.1 3.5-3.1 1.2 0 2.2.6 3 1.8"></path></svg>
+            Team
+          </div>
         </nav>
       </aside>
 
@@ -494,33 +652,49 @@
         <section id="dashboard" class="page active">
           <div class="header">
             <h1>Dashboard</h1>
-            <div class="hint" id="hint"></div>
+            <div class="row" style="gap: 14px">
+              <div class="hint" id="hint"></div>
+              <div class="profile-dot" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="8" cy="5.2" r="2.2"></circle>
+                  <path d="M3.2 12c.7-2 2.4-3.2 4.8-3.2S12 10 12.8 12"></path>
+                </svg>
+              </div>
+            </div>
           </div>
 
           <div class="kpis">
             <div class="kpi">
-              <div class="kpi-icon"></div>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 16 16" stroke="#3f7ee8"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 5.2v5.6M5.2 8h5.6"></path></svg>
+              </div>
               <div>
                 <div class="kpi-label">Total Transactions</div>
                 <div class="kpi-value">1,234</div>
               </div>
             </div>
             <div class="kpi">
-              <div class="kpi-icon"></div>
+              <div class="kpi-icon" style="background:#dff5e7;border-color:#d5eddc">
+                <svg viewBox="0 0 16 16" stroke="#36b97d"><circle cx="8" cy="8" r="5.5"></circle><path d="m5 8.1 2 2.1 4-4.2"></path></svg>
+              </div>
               <div>
                 <div class="kpi-label">Success Rate</div>
                 <div class="kpi-value">98.5%</div>
               </div>
             </div>
             <div class="kpi">
-              <div class="kpi-icon"></div>
+              <div class="kpi-icon" style="background:#fbf0be;border-color:#f5e6a1">
+                <svg viewBox="0 0 16 16" stroke="#d9b638"><rect x="4" y="5" width="8" height="6" rx="1.3"></rect></svg>
+              </div>
               <div>
                 <div class="kpi-label">Transaction Volume</div>
                 <div class="kpi-value">$2.5MUSD</div>
               </div>
             </div>
             <div class="kpi">
-              <div class="kpi-icon"></div>
+              <div class="kpi-icon" style="background:#e0e6ff;border-color:#cfd8ff">
+                <svg viewBox="0 0 16 16" stroke="#6e7fe6"><circle cx="5.5" cy="6.2" r="1.7"></circle><circle cx="10.8" cy="6.2" r="1.7"></circle><path d="M2.9 11.5c.5-1.5 1.5-2.3 2.7-2.3s2.2.8 2.7 2.3"></path><path d="M8.2 11.5c.4-1.4 1.3-2.2 2.6-2.2 1.1 0 2 .8 2.4 2.2"></path></svg>
+              </div>
               <div>
                 <div class="kpi-label">Active Clients</div>
                 <div class="kpi-value">45</div>
@@ -534,14 +708,38 @@
                 <button id="btn-tv" class="btn active">Transaction Value</button>
                 <button id="btn-fee" class="btn">Trading Fees</button>
               </div>
-              <div class="small">Timezone: Asia/Shanghai &nbsp;&nbsp; 2026-01-14 &nbsp; To &nbsp; 2026-01-20</div>
+              <div class="small row" style="gap:10px">
+                <span>Timezone: Asia/Shanghai</span>
+                <span class="row" style="gap:4px">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="11" height="10" rx="1.8"></rect><path d="M5 2.5v2M11 2.5v2M2.5 6.5h11"></path></svg>
+                  <span>2026-01-14</span>
+                </span>
+                <span>To</span>
+                <span class="row" style="gap:4px">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="11" height="10" rx="1.8"></rect><path d="M5 2.5v2M11 2.5v2M2.5 6.5h11"></path></svg>
+                  <span>2026-01-20</span>
+                </span>
+              </div>
             </div>
-            <svg width="100%" height="200" viewBox="0 0 900 200" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="20" y1="170" x2="880" y2="170" stroke="#e8eef7" />
-              <line x1="20" y1="130" x2="880" y2="130" stroke="#e8eef7" />
-              <line x1="20" y1="90" x2="880" y2="90" stroke="#e8eef7" />
-              <line x1="20" y1="50" x2="880" y2="50" stroke="#e8eef7" />
-              <polyline id="chart-line" fill="none" stroke="#2563eb" stroke-width="3" points="20,124 160,113 300,90 440,97 580,83 720,73 860,60"></polyline>
+            <svg class="chart-shell" viewBox="0 0 940 190" preserveAspectRatio="none" aria-hidden="true">
+              <text class="y-tick" x="0" y="28">0.80</text>
+              <text class="y-tick" x="0" y="63">0.60</text>
+              <text class="y-tick" x="0" y="98">0.40</text>
+              <text class="y-tick" x="0" y="133">0.20</text>
+              <text class="y-tick" x="0" y="168">0.00</text>
+              <line class="gridline" x1="34" y1="23" x2="924" y2="23"></line>
+              <line class="gridline" x1="34" y1="58" x2="924" y2="58"></line>
+              <line class="gridline" x1="34" y1="93" x2="924" y2="93"></line>
+              <line class="gridline" x1="34" y1="128" x2="924" y2="128"></line>
+              <line class="gridline" x1="34" y1="163" x2="924" y2="163"></line>
+              <polyline id="chart-line" class="chart-base" fill="none" points="34,168 185,168 336,168 487,168 638,168 789,168 924,168"></polyline>
+              <text class="x-tick" x="34" y="183">2026-01-14</text>
+              <text class="x-tick" x="185" y="183">2026-01-15</text>
+              <text class="x-tick" x="336" y="183">2026-01-16</text>
+              <text class="x-tick" x="487" y="183">2026-01-17</text>
+              <text class="x-tick" x="638" y="183">2026-01-18</text>
+              <text class="x-tick" x="789" y="183">2026-01-19</text>
+              <text class="x-tick" x="886" y="183">2026-01-20</text>
             </svg>
           </div>
 
@@ -581,9 +779,12 @@
           <div class="card table-card">
             <div class="row space" style="margin-bottom: 8px">
               <h2>Recent Transactions</h2>
-              <button id="export-btn" class="btn">Export</button>
+              <button id="export-btn" class="btn">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v7"></path><path d="m5.3 6.8 2.7 2.7 2.7-2.7"></path><path d="M2.5 12.5h11"></path></svg>
+                Export
+              </button>
             </div>
-            <table>
+            <table class="dashboard-table">
               <thead>
                 <tr>
                   <th>Created At</th>
@@ -609,9 +810,9 @@
                   <td>$5,000.00 USD</td>
                   <td>4,985.00 USDT</td>
                   <td>$15.00</td>
-                  <td>ETH</td>
-                  <td><span class="status ok">Completed</span></td>
-                  <td><button class="btn tx-view" data-id="TX_28374659">View</button></td>
+                  <td><span class="net-tag">ETH</span></td>
+                  <td><span class="status-text ok">Completed</span></td>
+                  <td><button class="tx-link tx-view" data-id="TX_28374659"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 8s2.4-3.8 6.5-3.8S14.5 8 14.5 8s-2.4 3.8-6.5 3.8S1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="1.8"></circle></svg>View</button></td>
                 </tr>
                 <tr>
                   <td>2026-01-14 14:18</td>
@@ -622,9 +823,9 @@
                   <td>2,500.00 USDT</td>
                   <td>0.89 ETH</td>
                   <td>2.50 USDT</td>
-                  <td>ETH</td>
-                  <td><span class="status warn">Pending</span></td>
-                  <td><button class="btn tx-view" data-id="TX_28374658">View</button></td>
+                  <td><span class="net-tag">ETH</span></td>
+                  <td><span class="status-text warn">Pending</span></td>
+                  <td><button class="tx-link tx-view" data-id="TX_28374658"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 8s2.4-3.8 6.5-3.8S14.5 8 14.5 8s-2.4 3.8-6.5 3.8S1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="1.8"></circle></svg>View</button></td>
                 </tr>
                 <tr>
                   <td>2026-01-14 12:45</td>
@@ -635,9 +836,9 @@
                   <td>10,000.00 USDT</td>
                   <td>$9,965.00 USD</td>
                   <td>$35.00</td>
-                  <td>TRON</td>
-                  <td><span class="status warn">Processing</span></td>
-                  <td><button class="btn tx-view" data-id="TX_28374657">View</button></td>
+                  <td><span class="net-tag tron">TRON</span></td>
+                  <td><span class="status-text info">Processing</span></td>
+                  <td><button class="tx-link tx-view" data-id="TX_28374657"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 8s2.4-3.8 6.5-3.8S14.5 8 14.5 8s-2.4 3.8-6.5 3.8S1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="1.8"></circle></svg>View</button></td>
                 </tr>
                 <tr>
                   <td>2026-01-14 11:22</td>
@@ -648,9 +849,9 @@
                   <td>5,000.00 USDC</td>
                   <td>4,998.00 USDC</td>
                   <td>2.00 USDC</td>
-                  <td>ETH → SOL</td>
-                  <td><span class="status bad">Failed</span></td>
-                  <td><button class="btn tx-view" data-id="TX_28374656">View</button></td>
+                  <td><span class="net-tag">ETH</span> <span style="color:#95a3b7;font-size:18px">→</span> <span class="net-tag">SOL</span></td>
+                  <td><span class="status-text bad">Failed</span></td>
+                  <td><button class="tx-link tx-view" data-id="TX_28374656"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 8s2.4-3.8 6.5-3.8S14.5 8 14.5 8s-2.4 3.8-6.5 3.8S1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="1.8"></circle></svg>View</button></td>
                 </tr>
                 <tr>
                   <td>2026-01-14 10:05</td>
@@ -663,7 +864,7 @@
                   <td>$75.00</td>
                   <td></td>
                   <td></td>
-                  <td><button class="btn tx-view" data-id="TX_28374655">View</button></td>
+                  <td><button class="tx-link tx-view" data-id="TX_28374655"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 8s2.4-3.8 6.5-3.8S14.5 8 14.5 8s-2.4 3.8-6.5 3.8S1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="1.8"></circle></svg>View</button></td>
                 </tr>
               </tbody>
             </table>
@@ -745,8 +946,11 @@
     </div>
 
     <div class="bottom-tabs">
-      <div class="bottom-tab active">Global Payment PRD</div>
-      <div class="bottom-tab">W Checkout / W Payin-PayOut PRD</div>
+      <div class="bottom-tab active"><span class="radio" aria-hidden="true"></span>Global Payment PRD</div>
+      <div class="bottom-tab">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 4.5h4v4h-4zM9.5 4.5h4v4h-4zM2.5 11.5h4v2h-4zM9.5 11.5h4v2h-4z"></path></svg>
+        W Checkout / W Payin-PayOut PRD
+      </div>
       <div class="bottom-tab">⟳ Changelog...</div>
     </div>
 
@@ -822,13 +1026,13 @@
       btnTv.addEventListener('click', () => {
         btnTv.classList.add('active');
         btnFee.classList.remove('active');
-        chartLine.setAttribute('points', '20,124 160,113 300,90 440,97 580,83 720,73 860,60');
+        chartLine.setAttribute('points', '34,168 185,168 336,168 487,168 638,168 789,168 924,168');
       });
 
       btnFee.addEventListener('click', () => {
         btnFee.classList.add('active');
         btnTv.classList.remove('active');
-        chartLine.setAttribute('points', '20,144 160,136 300,124 440,116 580,109 720,102 860,94');
+        chartLine.setAttribute('points', '34,166 185,167 336,166 487,167 638,166 789,167 924,166');
       });
 
       document.querySelectorAll('.tx-view').forEach((button) => {
